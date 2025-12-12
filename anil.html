@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anil.exe</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #00ff9d;
+      font-family: "Courier New", monospace;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .scanlines {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 157, 0.05),
+        rgba(0, 255, 157, 0.05) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .terminal {
+      padding: 40px;
+      animation: fadeIn 1.5s ease-in-out;
+      text-align: center;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      opacity: 0.7;
+    }
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 red;
+      animation: glitch1 1s infinite;
+    }
+    .glitch::after {
+      left: -2px;
+      text-shadow: -2px 0 blue;
+      animation: glitch2 1.5s infinite;
+    }
+    @keyframes glitch1 {
+      0% { clip-path: inset(0 0 80% 0); }
+      50% { clip-path: inset(40% 0 40% 0); }
+      100% { clip-path: inset(80% 0 0 0); }
+    }
+    @keyframes glitch2 {
+      0% { clip-path: inset(0 0 70% 0); }
+      50% { clip-path: inset(50% 0 20% 0); }
+      100% { clip-path: inset(20% 0 70% 0); }
+    }
+    .log {
+      margin-top: 20px;
+      white-space: pre-line;
+      font-size: 1rem;
+      min-height: 400px;
+    }
+    .highlight {
+      color: #ff0077;
+      text-shadow: 0 0 5px #ff0077;
+    }
+    .typing {
+      border-right: .1em solid #00ff9d;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      animation: blink 0.7s steps(1) infinite;
+    }
+    @keyframes blink {
+      0%, 50%, 100% { border-color: #00ff9d; }
+      25%, 75% { border-color: transparent; }
+    }
+    .bar {
+      background: #00ff9d;
+      height: 10px;
+      width: 0;
+      margin: 5px 0;
+      animation: loadBar 2s forwards;
+    }
+    @keyframes loadBar {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+    .image-section {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .image-section img {
+      width: 200px;
+      border: 2px solid #00ff9d;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="terminal">
+    <div class="title glitch" data-text="ANIL SYSTEM BOOTING...">ANIL SYSTEM BOOTING...</div>
+
+    <div class="log" id="log"></div>
+
+    <div class="bar" id="scanBar"></div>
+
+    <!-- IMAGE SECTION START -->
+    <div class="image-section">
+      <img src="https://i.ibb.co/twx32j8s/Screenshot-2025-12-12-202607.jpg" />
+      <img src="https://i.ibb.co/MkPS0Jjd/Screenshot-2025-12-12-202649.jpg" />
+    </div>
+    <!-- IMAGE SECTION END -->
+  </div>
+
+  <script>
+    const log = document.getElementById('log');
+    const lines = [
+      'Brain load check... 0% stuck',
+      'Ego meter scan... OVERFLOW raaa',
+      'Verifying claims: "Coding ostha ani cheppindi"...',
+      'Result: BRO CONFUSED AF 😂',
+      'Running roast.exe...',
+      'Anil anna, nee WiFi kuda nee logic tagga padutundi 💀',
+      'Bro, system crash ayyindi, reason: too much swag ledu 😂',
+      'Logic ante nee blood lo unda ra babu? 404 error found 💀',
+      'Nee hair style scan: error - style not found 🔥',
+      'Confidence level: 2%, please update ASAP 😂',
+      'Next time believe her, Shivathmika — girl already flex chesindi 🚀',
+    ];
+
+    let i = 0;
+    function typeLine() {
+      if(i < lines.length) {
+        let line = document.createElement('div');
+        line.className = 'typing';
+        log.appendChild(line);
+
+        let charIndex = 0;
+        function typeChar() {
+          if(charIndex < lines[i].length) {
+            line.textContent += lines[i][charIndex];
+            charIndex++;
+            setTimeout(typeChar, 50);
+          } else {
+            line.classList.remove('typing');
+            i++;
+            setTimeout(typeLine, 300);
+          }
+        }
+        typeChar();
+      }
+    }
+
+    typeLine();
+
+    // Animate scan bar repeatedly
+    const scanBar = document.getElementById('scanBar');
+    setInterval(() => {
+      scanBar.style.width = '0%';
+      scanBar.style.animation = 'loadBar 2s forwards';
+    }, 4000);
+  </script>
+</body>
+</html>
